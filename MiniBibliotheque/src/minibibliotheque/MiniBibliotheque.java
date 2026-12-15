@@ -14,17 +14,18 @@ public class MiniBibliotheque {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        Livre livre1 = new Livre("Le Petit Prince", "Antoine de Saint-Exupery");
-        Livre livre2 = new Livre("1984", "George Orwell");
+        Bibliotheque biblio = new Bibliotheque();
 
-        System.out.println(livre1);
-        System.out.println(livre2);
+        biblio.ajouterLivre(new Livre("Le Petit Prince", "Antoine de Saint-Exupéry"));
+        biblio.ajouterLivre(new Livre("1984", "George Orwell"));
+        biblio.ajouterLivre(new Livre("L'etranger", "Albert Camus"));
 
-        livre1.emprunter();
-        System.out.println(livre1);
-        livre1.rendre();
-        System.out.println(livre1);
-    
+        biblio.afficherLivres();
+
+        biblio.emprunterLivre("1984");
+        biblio.afficherLivres();
+
+        biblio.rendreLivre("1984");
+        biblio.afficherLivres();
     }
-    
 }
