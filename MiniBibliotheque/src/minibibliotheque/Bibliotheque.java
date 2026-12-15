@@ -53,5 +53,17 @@ public class Bibliotheque {
             System.out.println("Livre introuvable : " + titre);
         }
     }
-    
+    public void rechercherParTitre(String motCle) {
+        System.out.println("--- Résultats de recherche pour : " + motCle + " ---");
+        boolean trouve = false;
+        for (Livre livre : livres) {
+            if (livre.getTitre().toLowerCase().contains(motCle.toLowerCase())) {
+                System.out.println(livre);
+                trouve = true;
+            }
+        }
+        if (!trouve) {
+            System.out.println("Aucun livre trouvé.");
+        }
+    }
 }
